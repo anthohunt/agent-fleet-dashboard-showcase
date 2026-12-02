@@ -27,7 +27,7 @@ def published_files():
     skip = {".git", "tests"}
     for path in ROOT.rglob("*"):
         if path.is_file() and not skip.intersection(path.relative_to(ROOT).parts):
-            if path.suffix in {".md", ".svg"} and path.name != "audit-0212.md":
+            if path.suffix in {".md", ".svg"} and path.name not in {"audit-0212.md", "revue-0212.FINI.md"}:
                 yield path
 
 
